@@ -1,4 +1,11 @@
 {
+  "group_whitelist": {
+    "description": "QQ 群白名单（示例：123456789）",
+    "hint": "直接填写纯数字群号，不加 group_ 前缀。多个群请分项填写，每项一个群号。留空时插件不额外限制；填写后仅响应列表内群聊的搜索和下载命令。AstrBot 全局设置仍然生效。",
+    "type": "list",
+    "items": {"type": "string"},
+    "default": []
+  },
   "max_search_results": {
     "description": "每次搜索最多返回的结果数",
     "type": "int",

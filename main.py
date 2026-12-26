@@ -30,11 +30,21 @@ class JMComicBot(Star):
         self.download_semaphore = asyncio.Semaphore(1)
         self.active_groups: set[str] = set()
 
+    def _group_allowed(self, event: AstrMessageEvent) -> bool:
+        entries = self.config.get("group_whitelist", [])
+        if not isinstance(entries, list):
+            entries = [entries]
+        groups = {str(entry).strip() for entry in entries}
+        groups.discard("")
+        return not groups or str(event.get_group_id()) in groups
+
     @filter.command("本子搜")
     async def search(self, event: AstrMessageEvent, query: GreedyStr):
         """在 JMComic 站内搜索并返回作品编号和标题。"""
         if not is_group(event):
             yield event.plain_result("这个命令请在 QQ 群里使用。")
+            return
+        if not self._group_allowed(event):
             return
         query = query.strip()
         if not query or len(query) > MAX_QUERY_LENGTH:
@@ -81,6 +91,8 @@ class JMComicBot(Star):
         """下载指定车号并在当前 QQ 群发送图片聊天记录。"""
         if not is_group(event):
             yield event.plain_result("这个命令请在 QQ 群里使用。")
+            return
+        if not self._group_allowed(event):
             return
         album_id = album_id.strip()
         if not ALBUM_ID_PATTERN.fullmatch(album_id):
