@@ -4,7 +4,7 @@
 
 ## 安装
 
-适用于 AstrBot 4.30.4 至 5.0 之前的版本，使用 aiocqhttp（OneBot v11）适配器。将插件 ZIP 上传至 AstrBot 插件管理页，安装 `requirements.txt` 中的依赖后启用插件。QQ 端需支持群合并转发、群历史查询及群文件发送。
+适用于 AstrBot 4.30.4 之后的版本，使用 aiocqhttp（OneBot v11）适配器。将插件 ZIP 上传至 AstrBot 插件管理页，安装 `requirements.txt` 中的依赖后启用插件。QQ 端需支持群合并转发、群历史查询及群文件发送。
 
 ## 群聊命令
 
