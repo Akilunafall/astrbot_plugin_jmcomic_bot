@@ -1,0 +1,22 @@
+{
+  "max_search_results": {
+    "description": "每次搜索最多返回的结果数",
+    "type": "int",
+    "slider": {
+      "min": 1,
+      "max": 10,
+      "step": 1
+    },
+    "default": 5
+  },
+  "download_timeout_seconds": {
+    "description": "单次下载最长时间（秒）",
+    "type": "int",
+    "slider": {
+      "min": 60,
+      "max": 1800,
+      "step": 60
+    },
+    "default": 600
+  }
+}
